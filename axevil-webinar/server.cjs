@@ -5,8 +5,8 @@ const http = require('http')
 const PORT = parseInt(process.env.PORT || '4173')
 const DIST = path.join(__dirname, 'dist')
 
-// Default landing — also the redirect target for unknown paths.
-const DEFAULT_WEBINAR_PATH = '/webinar/2026-06-04'
+// Redirect target for the bare domain and unknown paths (was the 2026-06-04 Russian webinar).
+const FALLBACK_URL = 'https://axevil.com'
 
 // Registry of webinar landings on this single deploy.
 // Key   = public URL path.
@@ -67,10 +67,10 @@ http.createServer((req, res) => {
     }
   }
 
-  // Redirect everything else to the default webinar landing.
-  // Use 302 (temporary) + no-store so browsers/CDNs never *permanently* cache a
-  // fallback redirect for a path that may later become a real webinar page.
-  res.writeHead(302, { Location: DEFAULT_WEBINAR_PATH, 'Cache-Control': 'no-store' })
+  // Everything else (the bare m.axevil.com included) goes to the main site, not to the Russian
+  // webinar landing — legal edits by Dmitry Doroshko, 2026-12-04, item 5. 302 + no-store so the
+  // redirect is never cached permanently.
+  res.writeHead(302, { Location: FALLBACK_URL, 'Cache-Control': 'no-store' })
   res.end()
 }).listen(PORT, '0.0.0.0', () => {
   console.log('Axevil Webinars → m.axevil.app')
