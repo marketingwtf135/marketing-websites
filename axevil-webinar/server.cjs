@@ -61,7 +61,8 @@ http.createServer((req, res) => {
   if (page) {
     const file = path.join(DIST, page)
     if (fs.existsSync(file)) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+      // Лендинги закрыты от индексации (Павел 04.12.2026: русские лендинги — без индексации).
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' })
       fs.createReadStream(file).pipe(res)
       return
     }
